@@ -1,0 +1,287 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a node
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+// 1. Create Linked List
+void create() {
+    int n, value;
+    struct Node *newNode, *temp;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+
+        printf("Enter data: ");
+        scanf("%d", &value);
+
+        newNode->data = value;
+        newNode->next = NULL;
+
+        if (head == NULL) {
+            head = newNode;
+        } else {
+            temp = head;
+            while (temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+        }
+    }
+}
+
+// 2. Display Linked List
+void display() {
+    struct Node *temp = head;
+
+    if (head == NULL) {
+        printf("Linked List is empty!\n");
+        return;
+    }
+
+    printf("Linked List: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+// 3. Insert at Beginning
+void insertBeginning() {
+    struct Node *newNode;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+
+    newNode->next = head;
+    head = newNode;
+
+    printf("Node inserted successfully.\n");
+}
+
+// 4. Insert at End
+void insertEnd() {
+    struct Node *newNode, *temp;
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+
+    temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+    printf("Node inserted successfully.\n");
+}
+
+// 5. Insert at Specific Position
+void insertPosition() {
+    int pos, i;
+    struct Node *newNode, *temp;
+
+    printf("Enter position: ");
+    scanf("%d", &pos);
+
+    if (pos < 1) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    if (pos == 1) {
+        insertBeginning();
+        return;
+    }
+
+    temp = head;
+    for (i = 1; temp != NULL && i < pos - 1; i++)
+        temp = temp->next;
+
+    if (temp == NULL) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+
+    printf("Node inserted successfully.\n");
+}
+
+// 6. Delete from Beginning
+void deleteBeginning() {
+    struct Node *temp;
+
+    if (head == NULL) {
+        printf("Linked List is empty!\n");
+        return;
+    }
+
+    temp = head;
+    head = head->next;
+    free(temp);
+
+    printf("First node deleted.\n");
+}
+
+// 7. Delete from End
+void deleteEnd() {
+    struct Node *temp, *prev;
+
+    if (head == NULL) {
+        printf("Linked List is empty!\n");
+        return;
+    }
+
+    if (head->next == NULL) {
+        free(head);
+        head = NULL;
+        return;
+    }
+
+    temp = head;
+    while (temp->next != NULL) {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    prev->next = NULL;
+    free(temp);
+
+    printf("Last node deleted.\n");
+}
+
+// 8. Delete from Specific Position
+void deletePosition() {
+    int pos, i;
+    struct Node *temp, *prev;
+
+    printf("Enter position: ");
+    scanf("%d", &pos);
+
+    if (head == NULL || pos < 1) {
+        printf("Invalid operation!\n");
+        return;
+    }
+
+    if (pos == 1) {
+        deleteBeginning();
+        return;
+    }
+
+    temp = head;
+    for (i = 1; temp != NULL && i < pos; i++) {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Invalid position!\n");
+        return;
+    }
+
+    prev->next = temp->next;
+    free(temp);
+
+    printf("Node deleted successfully.\n");
+}
+
+// 9. Search an Element
+void search() {
+    int value, pos = 1;
+    struct Node *temp = head;
+
+    printf("Enter element to search: ");
+    scanf("%d", &value);
+
+    while (temp != NULL) {
+        if (temp->data == value) {
+            printf("Element found at position %d\n", pos);
+            return;
+        }
+
+        temp = temp->next;
+        pos++;
+    }
+
+    printf("Element not found!\n");
+}
+
+// 10. Count Nodes
+void countNodes() {
+    int count = 0;
+    struct Node *temp = head;
+
+    while (temp != NULL) {
+        count++;
+        temp = temp->next;
+    }
+
+    printf("Total nodes = %d\n", count);
+}
+
+// Main Function
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== LINKED LIST OPERATIONS =====\n");
+        printf("1. Create Linked List\n");
+        printf("2. Display Linked List\n");
+        printf("3. Insert at Beginning\n");
+        printf("4. Insert at End\n");
+        printf("5. Insert at Position\n");
+        printf("6. Delete from Beginning\n");
+        printf("7. Delete from End\n");
+        printf("8. Delete from Position\n");
+        printf("9. Search Element\n");
+        printf("10. Count Nodes\n");
+        printf("11. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: create(); break;
+            case 2: display(); break;
+            case 3: insertBeginning(); break;
+            case 4: insertEnd(); break;
+            case 5: insertPosition(); break;
+            case 6: deleteBeginning(); break;
+            case 7: deleteEnd(); break;
+            case 8: deletePosition(); break;
+            case 9: search(); break;
+            case 10: countNodes(); break;
+            case 11:
+                printf("Program terminated.\n");
+                return 0;
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
